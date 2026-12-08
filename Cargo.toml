@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = []
+members = ["engine/lemma_window", "game/fickle-world"]
 
 [profile.release]
 lto = true
