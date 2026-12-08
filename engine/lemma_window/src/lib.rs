@@ -9,7 +9,7 @@ use winit::application::ApplicationHandler;
 use winit::dpi::LogicalSize;
 use winit::error::{EventLoopError, OsError};
 use winit::event::{DeviceEvent, DeviceId, ElementState, MouseScrollDelta, WindowEvent};
-use winit::event_loop::{ActiveEventLoop, ControlFlow, EventLoop};
+use winit::event_loop::{ActiveEventLoop, ControlFlow, DeviceEvents, EventLoop};
 use winit::keyboard::PhysicalKey;
 use winit::window::{Fullscreen, Window, WindowId};
 
@@ -95,6 +95,8 @@ impl<H: AppHandler> ApplicationHandler for AppRunner<H> {
             self.handler.on_resume(win);
             return;
         }
+
+        event_loop.listen_device_events(DeviceEvents::Always);
 
         let mut attrs = Window::default_attributes()
             .with_title(&self.config.title)
