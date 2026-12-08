@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["engine/lemma_window", "game/fickle-world"]
+members = ["engine/lemma_compose","engine/lemma_window", "game/fickle-world"]
 
 [profile.release]
 lto = true
@@ -10,3 +10,6 @@ opt-level = 3
 codegen-units = 1
 panic = "abort"
 strip = true
+
+[workspace.dependencies]
+lemma_compose = { path = "./engine/lemma_compose" }
